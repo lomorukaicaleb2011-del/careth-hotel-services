@@ -85,3 +85,35 @@ export function emitEvent(trigger, payload = {}) {
   const rules = db.automationRules.filter((rule) => rule.enabled && rule.trigger === trigger);
   return rules.map((rule) => runRule(rule, payload));
 }
+
+/**
+ * Runs time-based rules (scheduled reports / reminders). Each rule records an
+ * execution row so administrators can inspect history and failures.
+ */
+export function runScheduledRules(reference = new Date()) {
+  const hour = reference.getUTCHours();
+  const due = db.automationRules.filter(
+    (rule) => rule.enabled && rule.trigger === 'schedule.daily' && !rule.lastRunAt?.startsWith(reference.toISOString().slice(0, 10)),
+  );
+  return due.map((rule) => {
+    rule.lastRunAt = nowIso();
+    const run = runRule(rule, {
+      title: rule.name,
+      body: `Scheduled run at ${hour}:00 UTC — generated from live BrightPath records.`,
+      link: '/admin',
+    });
+    return run;
+  });
+}
+
+export function startAutomationScheduler(intervalMs = 5 * 60 * 1000) {
+  const timer = setInterval(() => {
+    try {
+      runScheduledRules();
+    } catch (error) {
+      console.error('[brightpath] automation scheduler error:', error.message);
+    }
+  }, intervalMs);
+  timer.unref?.();
+  return () => clearInterval(timer);
+}
