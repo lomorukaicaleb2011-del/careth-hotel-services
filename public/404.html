@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found · BrightPath</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="shell shell-narrow">
+    <h1>That page is not on the BrightPath map</h1>
+    <p class="muted">The page may have moved, or you may not have access to it.</p>
+    <div class="btn-row">
+      <a class="btn" href="/">Marketplace</a>
+      <a class="btn ghost" href="/login">Sign in</a>
+    </div>
+  </main>
+  <script type="module">
+    import { mountTopbar } from '/js/api.js';
+    mountTopbar('#topbar');
+  </script>
+</body>
+</html>

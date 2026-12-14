@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administrator sign-in · BrightPath</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="shell shell-narrow">
+    <h1>BrightPath administrator sign-in</h1>
+    <p class="muted">Administrator access is restricted to approved BrightPath email addresses and requires a one-time verification code. There is no public administrator registration.</p>
+
+    <div class="card" id="step-1">
+      <h2>Step 1 · Identify yourself</h2>
+      <form id="identify-form">
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input id="full-name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Administrator email</label>
+          <input id="email" type="email" autocomplete="email" required />
+        </div>
+        <button class="btn gold" type="submit">Request verification code</button>
+      </form>
+      <div id="step-1-message" class="notice info hidden" style="margin-top:0.9rem"></div>
+    </div>
+
+    <div class="card hidden" id="step-2">
+      <h2>Step 2 · Enter your verification code</h2>
+      <p class="small muted" id="challenge-summary"></p>
+      <form id="verify-form">
+        <div class="field">
+          <label for="code">One-time verification code</label>
+          <input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" required />
+        </div>
+        <button class="btn gold" type="submit">Verify and open console</button>
+      </form>
+      <p class="small muted" style="margin-top:.8rem">Codes expire after 10 minutes. Too many incorrect attempts lock the challenge.</p>
+      <button class="btn ghost small" id="restart" type="button">Use a different email</button>
+    </div>
+
+    <p class="small muted" style="margin-top:1rem"><a href="/">Return to the BrightPath marketplace</a></p>
+  </main>
+  <script type="module" src="/js/admin-login.js"></script>
+</body>
+</html>
