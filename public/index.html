@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrightPath — A Brighter Path to Business, Services and Opportunities</title>
+  <meta name="description" content="BrightPath connects customers with verified businesses, bookings, deliveries and business tools in one secure ecosystem." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>A Brighter Path to Business, Services and Opportunities.</h1>
+      <p class="lead">Discover verified businesses, order products, book services and track deliveries — while every business runs its own secure workspace for sales, stock, staff and analytics.</p>
+      <p class="motto">A brighter path to every opportunity</p>
+      <div class="btn-row" style="margin-top:1.2rem">
+        <a class="btn gold" href="#discover">Explore the marketplace</a>
+        <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="/login?mode=business">List your business</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell">
+    <section class="grid grid-4" id="stats" aria-label="Platform statistics"></section>
+
+    <section id="discover" style="margin-top:2rem">
+      <div class="card">
+        <h2>Discover businesses</h2>
+        <div class="form-grid">
+          <div class="field" style="margin:0">
+            <label for="q">Search</label>
+            <input id="q" placeholder="Business, service or product" autocomplete="off" />
+          </div>
+          <div class="field" style="margin:0">
+            <label for="category">Category</label>
+            <select id="category"><option value="">All categories</option></select>
+          </div>
+          <div class="field" style="margin:0">
+            <label for="location">Location</label>
+            <input id="location" placeholder="City or area" autocomplete="off" />
+          </div>
+          <div class="field" style="margin:0;display:flex;align-items:flex-end">
+            <button class="btn" id="search-btn" type="button" style="width:100%">Search</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-3" id="businesses" style="margin-top:1rem"></div>
+    </section>
+
+    <section class="grid grid-2" style="margin-top:2rem">
+      <div class="card">
+        <h2>BrightPath assistant</h2>
+        <p class="small muted">Answers use only the records your account is authorised to see.</p>
+        <div class="field">
+          <label for="ai-question">Ask about the platform or your business</label>
+          <textarea id="ai-question" placeholder="e.g. Which businesses are in my area?"></textarea>
+        </div>
+        <button class="btn" id="ai-ask" type="button">Ask BrightPath</button>
+        <div id="ai-answer" class="notice info hidden" style="margin-top:0.9rem"></div>
+      </div>
+      <div class="card">
+        <h2>One connected ecosystem</h2>
+        <ul class="list">
+          <li><strong>Marketplace</strong> — verified profiles, transparent pricing, secure ordering.</li>
+          <li><strong>Business workspace</strong> — POS, inventory, invoices, staff, tasks and analytics.</li>
+          <li><strong>Orders &amp; deliveries</strong> — automatic notifications and delivery assignment.</li>
+          <li><strong>Automation</strong> — low-stock alerts, order notifications and scheduled reports.</li>
+        </ul>
+        <a class="btn ghost" href="/login">Create your account</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">BrightPath · Secure access. Complete control. Trusted management.</footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

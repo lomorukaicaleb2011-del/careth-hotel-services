@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · BrightPath</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="shell shell-narrow">
+    <h1>Your BrightPath account</h1>
+    <p class="muted">Customers, business owners and staff sign in here. Platform administrators use the <a href="/admin/login">administrator sign-in</a>.</p>
+
+    <div id="signed-in" class="card hidden">
+      <h2>You are signed in</h2>
+      <p id="signed-in-text" class="small"></p>
+      <div class="btn-row">
+        <a class="btn" href="/workspace">Open workspace</a>
+        <a class="btn ghost" href="/">Marketplace</a>
+      </div>
+    </div>
+
+    <div class="card" id="auth-card">
+      <div class="tabs">
+        <button type="button" data-tab="login" class="active">Sign in</button>
+        <button type="button" data-tab="register">Create account</button>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <div class="field">
+          <label for="reg-name">Full name</label>
+          <input id="reg-name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" autocomplete="new-password" minlength="10" required />
+          <small>At least 10 characters with letters and numbers.</small>
+        </div>
+        <div class="field">
+          <label for="reg-type">Account type</label>
+          <select id="reg-type">
+            <option value="customer">Customer</option>
+            <option value="business">Business owner</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Create account</button>
+        <p class="small muted" style="margin-top:.6rem">Administrator access is never granted through registration.</p>
+      </form>
+    </div>
+
+    <div class="card hidden" id="verify-card">
+      <h2>Verify your email</h2>
+      <p class="small muted">Enter the verification code we sent to your email address.</p>
+      <div id="verify-note" class="notice info hidden"></div>
+      <div class="field">
+        <label for="verify-code">Verification code</label>
+        <input id="verify-code" inputmode="numeric" autocomplete="one-time-code" />
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="verify-submit" type="button">Verify email</button>
+        <button class="btn ghost" id="verify-resend" type="button">Send a new code</button>
+      </div>
+    </div>
+
+    <p class="small muted" style="margin-top:1rem"><a href="/admin/login">Platform administrator sign-in</a></p>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>
