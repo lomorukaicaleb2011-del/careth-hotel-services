@@ -30,6 +30,10 @@ const COLLECTIONS = [
   'automationRules',
   'automationRuns',
   'categories',
+  'services',
+  'wishlists',
+  'transportRequests',
+  'driverApplications',
 ];
 
 function blankState() {
