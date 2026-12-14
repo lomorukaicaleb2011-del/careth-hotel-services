@@ -1,0 +1,18 @@
+{
+  "name": "brightpath",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BrightPath — a brighter path to business, services and opportunities.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.0"
+  }
+}
