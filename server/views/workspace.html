@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workspace · BrightPath</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="shell">
+    <div class="btn-row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <h1 style="margin-bottom:.2rem" id="workspace-title">Your BrightPath workspace</h1>
+        <p class="small muted" id="workspace-subtitle"></p>
+      </div>
+      <button class="btn ghost small" id="refresh" type="button">Refresh</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="panel"><div class="card">Loading…</div></div>
+  </main>
+  <script type="module" src="/js/workspace.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administrator console · BrightPath</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="shell">
+    <div class="btn-row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <h1 style="margin-bottom:.2rem">Administrator control centre</h1>
+        <p class="small muted" id="admin-identity">Loading session…</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost small" id="refresh" type="button">Refresh</button>
+        <button class="btn danger small" id="logout" type="button">Sign out</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="panel">
+      <div class="card">Loading…</div>
+    </div>
+  </main>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
