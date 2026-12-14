@@ -34,7 +34,7 @@ import { mailerConfigured, sendMail } from '../mailer.js';
 const router = express.Router();
 
 router.post(
-  '/auth/register',
+  '/register',
   wrap(async (req, res) => {
     const fullName = text(req.body.fullName, 120);
     const email = normalizeEmail(req.body.email);
@@ -99,7 +99,7 @@ router.post(
 );
 
 router.post(
-  '/auth/login',
+  '/login',
   wrap(async (req, res) => {
     const email = normalizeEmail(req.body.email);
     const password = String(req.body.password || '');
@@ -123,7 +123,7 @@ router.post(
 );
 
 router.post(
-  '/auth/logout',
+  '/logout',
   wrap(async (req, res) => {
     const auth = readSession(req);
     if (auth) audit({ actor: auth.user, action: 'account.logout', targetType: 'user', targetId: auth.user.id, ip: req.ip });
@@ -133,7 +133,7 @@ router.post(
 );
 
 router.get(
-  '/auth/me',
+  '/me',
   wrap(async (req, res) => {
     if (!req.auth) return res.json({ authenticated: false });
     const { user, role } = req.auth;
@@ -148,7 +148,7 @@ router.get(
 );
 
 router.post(
-  '/auth/verify-email',
+  '/verify-email',
   requireUser,
   wrap(async (req, res) => {
     const { user } = req.auth;
@@ -174,7 +174,7 @@ router.post(
 );
 
 router.post(
-  '/auth/verification-code',
+  '/verification-code',
   requireUser,
   wrap(async (req, res) => {
     const { user } = req.auth;
