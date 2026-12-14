@@ -1,90 +1,124 @@
-import { api, mountTopbar, esc, toast, statusPill } from './api.js';
+import {
+  api, bootPage, esc, money, productCardHTML, serviceCardHTML, businessCardHTML,
+  emptyState, iconFor, rememberCurrency, skeletonCards,
+} from './api.js';
 
-const businessHost = document.getElementById('businesses');
-const statsHost = document.getElementById('stats');
-const categorySelect = document.getElementById('category');
+bootPage();
 
-await mountTopbar('#topbar');
+const el = (id) => document.getElementById(id);
 
-function card(business) {
-  const rating = business.rating ? `★ ${Number(business.rating).toFixed(1)}` : 'New';
-  return `
-    <article class="card">
-      <div class="btn-row" style="justify-content:space-between">
-        <h3 style="margin:0">${esc(business.name)}</h3>
-        <span class="pill ${business.verified ? 'approved' : 'neutral'}">${business.verified ? 'Verified' : 'Listed'}</span>
-      </div>
-      <p class="small muted" style="margin:.35rem 0">${esc(business.category)} · ${esc(business.location || 'BrightPath')}</p>
-      <p class="small">${esc((business.description || '').slice(0, 130))}${(business.description || '').length > 130 ? '…' : ''}</p>
-      <div class="btn-row" style="justify-content:space-between;margin-top:.6rem">
-        <span class="small muted">${esc(rating)} · ${business.productCount || 0} product(s)</span>
-        <a class="btn small" href="/business?id=${encodeURIComponent(business.id)}">View</a>
-      </div>
-    </article>`;
+function fill(node, html) {
+  if (node) node.innerHTML = html;
 }
 
-async function loadBusinesses() {
-  const params = new URLSearchParams();
-  const q = document.getElementById('q').value.trim();
-  const category = categorySelect.value;
-  const location = document.getElementById('location').value.trim();
-  if (q) params.set('q', q);
-  if (category) params.set('category', category);
-  if (location) params.set('location', location);
-  businessHost.innerHTML = '<div class="card">Loading businesses…</div>';
+function previewBanner(preview) {
+  if (!preview || document.querySelector('.preview-banner')) return;
+  const bar = document.createElement('div');
+  bar.className = 'preview-banner shell';
+  bar.innerHTML = `<p><strong>Preview listings.</strong> Sample businesses, products and services are shown so you can explore the marketplace layout. They are labelled <em>Preview</em> and are replaced as soon as real businesses publish. Administrators can remove all sample data in one click from the admin console.</p>`;
+  bar.style.cssText = 'margin:1.4rem auto 0;padding:.9rem 1.1rem;border-radius:16px;background:#fff6e5;border:1px solid #f0d9ae;font-size:.85rem;color:#6b4a1c';
+  const main = el('main');
+  if (main) main.prepend(bar);
+}
+
+async function load() {
+  ['popular-products', 'new-arrivals'].forEach((id) => fill(el(id), skeletonCards(4)));
+  ['recommended-services'].forEach((id) => fill(el(id), skeletonCards(3, 'scard')));
+  ['featured-businesses', 'verified-businesses'].forEach((id) => fill(el(id), skeletonCards(3, 'bcard')));
+
+  let data;
   try {
-    const data = await api(`/public/businesses?${params.toString()}`);
-    businessHost.innerHTML = data.businesses.length
-      ? data.businesses.map(card).join('')
-      : '<div class="card"><h3>No businesses match that search yet</h3><p class="small muted">Try a different category or location.</p></div>';
+    data = await api('/market/home');
   } catch (error) {
-    businessHost.innerHTML = `<div class="notice error">${esc(error.message)}</div>`;
-  }
-}
-
-async function loadSummary() {
-  try {
-    const data = await api('/public/summary');
-    statsHost.innerHTML = [
-      ['Verified businesses', data.stats.businesses],
-      ['Products listed', data.stats.products],
-      ['Customers', data.stats.customers],
-      ['Categories', data.stats.categories],
-    ]
-      .map(([label, value]) => `<div class="stat"><span>${label}</span><strong>${value}</strong></div>`)
-      .join('');
-    categorySelect.innerHTML =
-      '<option value="">All categories</option>' +
-      data.categories.map((category) => `<option value="${esc(category.name)}">${esc(category.name)}</option>`).join('');
-  } catch (error) {
-    toast(error.message, 'error');
-  }
-}
-
-document.getElementById('search-btn').addEventListener('click', loadBusinesses);
-document.getElementById('q').addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') loadBusinesses();
-});
-
-document.getElementById('ai-ask').addEventListener('click', async () => {
-  const question = document.getElementById('ai-question').value.trim();
-  const host = document.getElementById('ai-answer');
-  if (!question) {
-    toast('Type a question first.', 'error');
+    fill(el('popular-products'), emptyState('The marketplace is starting up', error.message, 'Try again', '/'));
     return;
   }
-  host.classList.remove('hidden');
-  host.className = 'notice info';
-  host.textContent = 'Thinking…';
-  try {
-    const data = await api('/ai/ask', { method: 'POST', body: { question } });
-    host.className = 'notice info';
-    host.textContent = data.answer;
-  } catch (error) {
-    host.className = 'notice error';
-    host.textContent = error.status === 401 ? 'Sign in to ask about your own records.' : error.message;
-  }
-});
 
-await loadSummary();
-await loadBusinesses();
+  rememberCurrency(data.currency);
+  previewBanner(data.preview);
+
+  // ---- hero stats
+  const stats = el('hero-stats');
+  if (stats) {
+    stats.innerHTML = [
+      [data.stats.businesses, 'Businesses listed'],
+      [data.stats.products, 'Products listed'],
+      [data.stats.services, 'Bookable services'],
+      [data.stats.categories, 'Categories'],
+    ].map(([value, label]) => `<div class="hero-stat"><strong>${value}</strong><span>${esc(label)}</span></div>`).join('');
+  }
+
+  // ---- location select
+  const locationSelect = el('hero-location');
+  if (locationSelect && Array.isArray(data.destinations)) {
+    data.destinations.forEach((place) => {
+      const option = document.createElement('option');
+      option.value = place;
+      option.textContent = place;
+      locationSelect.appendChild(option);
+    });
+  }
+
+  // ---- categories
+  fill(el('categories'), (data.categories || []).map((cat) => `
+    <a class="cat-tile" href="/shop?category=${encodeURIComponent(cat.slug)}">
+      <span class="cat-icon" aria-hidden="true">${iconFor(cat.slug)}</span>
+      <strong>${esc(cat.name)}</strong>
+      <small>${cat.productCount || 0} products</small>
+    </a>`).join(''));
+
+  // ---- featured businesses
+  fill(el('featured-businesses'), (data.featuredBusinesses || []).length
+    ? data.featuredBusinesses.map(businessCardHTML).join('')
+    : emptyState('No businesses published yet', 'Business applications are reviewed by administrators before they appear here.', 'Apply to list yours', '/register'));
+
+  // ---- products
+  fill(el('popular-products'), (data.popularProducts || []).length
+    ? data.popularProducts.map(productCardHTML).join('')
+    : emptyState('No products listed yet', 'Approved businesses publish products from their workspace and they appear here immediately.', 'Open the shop', '/shop'));
+
+  fill(el('new-arrivals'), (data.newArrivals || []).length
+    ? data.newArrivals.map(productCardHTML).join('')
+    : emptyState('Nothing new yet', 'New product listings will appear here as businesses add them.', null, null));
+
+  // ---- services
+  fill(el('recommended-services'), (data.recommendedServices || []).length
+    ? data.recommendedServices.map(serviceCardHTML).join('')
+    : emptyState('No services bookable yet', 'Providers publish services from the business workspace and customers book them here.', 'Browse services', '/services'));
+
+  // ---- verified businesses
+  fill(el('verified-businesses'), (data.verifiedBusinesses || []).length
+    ? data.verifiedBusinesses.map(businessCardHTML).join('')
+    : emptyState('No verified businesses yet', 'Administrators verify business profiles after reviewing their applications.', null, null));
+
+  // ---- transport modes
+  const modes = data.transport && Array.isArray(data.transport.categories) ? data.transport.categories : [];
+  fill(el('transport-modes'), modes.slice(0, 4).map((item) => {
+    const mode = typeof item === 'string' ? { name: item } : item;
+    return `<div class="transport-mode"><strong>${esc(mode.name || mode.label || 'Transport')}</strong><small>${esc(mode.description || mode.blurb || 'Available on request')}</small></div>`;
+  }).join('') || '<div class="transport-mode"><strong>Rides &amp; parcels</strong><small>Request in seconds</small></div>');
+
+  // ---- destinations
+  fill(el('destinations'), (data.destinations || []).map((place) => `
+    <a class="cat-tile" href="/businesses?location=${encodeURIComponent(place)}">
+      <span class="cat-icon" aria-hidden="true">📍</span>
+      <strong>${esc(place)}</strong>
+      <small>Businesses nearby</small>
+    </a>`).join('') || '<p class="muted">Locations appear as businesses publish their addresses.</p>');
+}
+
+// hero search
+const form = el('hero-search');
+if (form) {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    const term = el('hero-q').value.trim();
+    const place = el('hero-location').value;
+    if (term) params.set('q', term);
+    if (place) params.set('location', place);
+    window.location.href = `/shop?${params.toString()}`;
+  });
+}
+
+load();
