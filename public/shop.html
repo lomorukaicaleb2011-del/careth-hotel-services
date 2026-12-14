@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop — BrightPath Marketplace</title>
+  <meta name="description" content="Browse products from verified BrightPath sellers: electronics, fashion, home, food, beauty, agriculture and more. Filter by category, price and location." />
+  <link rel="canonical" href="https://y6lh10daei.dev.onappjet.com/shop" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta property="og:title" content="Shop — BrightPath Marketplace" />
+  <meta property="og:description" content="Products from verified businesses, with live prices and stock." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-head" id="topbar"></header>
+
+  <main id="main">
+    <div class="shell page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Shop</span></nav>
+      <h1>Marketplace</h1>
+      <p class="lede" id="shop-lede">Products from approved BrightPath businesses.</p>
+    </div>
+
+    <div class="shell shop-layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <form id="filter-form">
+          <div class="filter-block">
+            <h3>Search</h3>
+            <input type="search" name="q" id="f-q" placeholder="Product or business" autocomplete="off" />
+          </div>
+
+          <div class="filter-block">
+            <h3>Category</h3>
+            <div class="filter-list" id="filter-categories"><p class="muted small">Loading…</p></div>
+          </div>
+
+          <div class="filter-block">
+            <h3>Location</h3>
+            <select name="location" id="f-location"><option value="">Anywhere</option></select>
+          </div>
+
+          <div class="filter-block">
+            <h3>Price range</h3>
+            <div class="row">
+              <input type="number" name="min" id="f-min" placeholder="Min" min="0" step="1000" />
+              <input type="number" name="max" id="f-max" placeholder="Max" min="0" step="1000" />
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3>Show only</h3>
+            <label class="check"><input type="checkbox" name="offers" id="f-offers" /> On offer</label>
+            <label class="check"><input type="checkbox" name="verified" id="f-verified" /> Verified sellers</label>
+          </div>
+
+          <div class="row" style="margin-top:1rem">
+            <button class="btn btn-primary btn-sm" type="submit">Apply filters</button>
+            <button class="btn btn-quiet btn-sm" type="button" id="reset-filters">Reset</button>
+          </div>
+        </form>
+      </aside>
+
+      <section>
+        <div class="shop-toolbar">
+          <p id="result-count" class="muted">Loading products…</p>
+          <label class="sort">
+            <span>Sort</span>
+            <select id="f-sort">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-products" id="results"></div>
+        <div class="pager" id="pager"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/shop.js"></script>
+</body>
+</html>
