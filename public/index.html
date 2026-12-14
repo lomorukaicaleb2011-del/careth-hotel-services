@@ -3,77 +3,270 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BrightPath — A Brighter Path to Business, Services and Opportunities</title>
-  <meta name="description" content="BrightPath connects customers with verified businesses, bookings, deliveries and business tools in one secure ecosystem." />
+  <title>BrightPath — Shop, Book and Discover Verified Businesses</title>
+  <meta name="description" content="BrightPath is a marketplace for verified businesses, products, services, transport and delivery. Shop real products, book trusted services and grow your business in one connected ecosystem." />
+  <link rel="canonical" href="https://y6lh10daei.dev.onappjet.com/" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BrightPath" />
+  <meta property="og:title" content="BrightPath — A Brighter Path to Business, Services and Opportunities" />
+  <meta property="og:description" content="Discover verified businesses, shop products, book services and manage your business in one connected marketplace." />
+  <meta property="og:url" content="https://y6lh10daei.dev.onappjet.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "BrightPath",
+    "url": "https://y6lh10daei.dev.onappjet.com/",
+    "description": "Marketplace for verified businesses, products, services, transport and delivery.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://y6lh10daei.dev.onappjet.com/shop?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 </head>
 <body>
-  <header class="topbar" id="topbar"></header>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-head" id="topbar"></header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <h1>A Brighter Path to Business, Services and Opportunities.</h1>
-      <p class="lead">Discover verified businesses, order products, book services and track deliveries — while every business runs its own secure workspace for sales, stock, staff and analytics.</p>
-      <p class="motto">A brighter path to every opportunity</p>
-      <div class="btn-row" style="margin-top:1.2rem">
-        <a class="btn gold" href="#discover">Explore the marketplace</a>
-        <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="/login?mode=business">List your business</a>
-      </div>
-    </div>
-  </section>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">🌍 One marketplace · verified businesses</span>
+          <h1>Everything you need,<br />from businesses you can <em>trust</em>.</h1>
+          <p class="hero-lede">
+            Shop products from real local and international sellers, book trusted services,
+            arrange transport and delivery, and run your own business — all on BrightPath.
+          </p>
 
-  <main class="shell">
-    <section class="grid grid-4" id="stats" aria-label="Platform statistics"></section>
+          <form class="hero-search" id="hero-search" role="search">
+            <div class="hero-search-fields">
+              <div>
+                <label for="hero-q">What are you looking for?</label>
+                <input id="hero-q" name="q" type="search" placeholder="Products, services, businesses" autocomplete="off" />
+              </div>
+              <div>
+                <label for="hero-location">Where?</label>
+                <select id="hero-location" name="location">
+                  <option value="">Anywhere</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
 
-    <section id="discover" style="margin-top:2rem">
-      <div class="card">
-        <h2>Discover businesses</h2>
-        <div class="form-grid">
-          <div class="field" style="margin:0">
-            <label for="q">Search</label>
-            <input id="q" placeholder="Business, service or product" autocomplete="off" />
+          <div class="hero-actions">
+            <a class="btn btn-teal btn-lg" href="/shop">Explore marketplace</a>
+            <a class="btn btn-light btn-lg" href="/services">Browse services</a>
+            <a class="btn btn-ghost btn-lg" href="/register" style="border-color: rgba(255,255,255,.4); color:#fff">List your business</a>
           </div>
-          <div class="field" style="margin:0">
-            <label for="category">Category</label>
-            <select id="category"><option value="">All categories</option></select>
+
+          <div class="hero-tags">
+            <span>Popular:</span>
+            <a href="/shop?q=phone">Phones</a>
+            <a href="/services?category=cleaning">Cleaning</a>
+            <a href="/transport">Delivery</a>
+            <a href="/shop?category=food">Groceries</a>
+            <a href="/services?category=automotive">Car wash</a>
+            <a href="/shop?offers=1">Offers</a>
           </div>
-          <div class="field" style="margin:0">
-            <label for="location">Location</label>
-            <input id="location" placeholder="City or area" autocomplete="off" />
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-stats" id="hero-stats">
+            <div class="hero-stat"><strong>—</strong><span>Verified businesses</span></div>
+            <div class="hero-stat"><strong>—</strong><span>Products listed</span></div>
+            <div class="hero-stat"><strong>—</strong><span>Bookable services</span></div>
+            <div class="hero-stat"><strong>—</strong><span>Categories</span></div>
           </div>
-          <div class="field" style="margin:0;display:flex;align-items:flex-end">
-            <button class="btn" id="search-btn" type="button" style="width:100%">Search</button>
+          <div class="hero-feature">
+            <span class="hf-icon" aria-hidden="true">🛡️</span>
+            <div>
+              <strong>Every business is approved before it publishes</strong>
+              <small>Administrators review applications and verify profiles.</small>
+            </div>
+          </div>
+          <div class="hero-feature">
+            <span class="hf-icon" aria-hidden="true">🚚</span>
+            <div>
+              <strong>Delivery and transport in the same place</strong>
+              <small>Request a ride or a delivery from the marketplace.</small>
+            </div>
           </div>
         </div>
       </div>
-      <div class="grid grid-3" id="businesses" style="margin-top:1rem"></div>
     </section>
 
-    <section class="grid grid-2" style="margin-top:2rem">
-      <div class="card">
-        <h2>BrightPath assistant</h2>
-        <p class="small muted">Answers use only the records your account is authorised to see.</p>
-        <div class="field">
-          <label for="ai-question">Ask about the platform or your business</label>
-          <textarea id="ai-question" placeholder="e.g. Which businesses are in my area?"></textarea>
-        </div>
-        <button class="btn" id="ai-ask" type="button">Ask BrightPath</button>
-        <div id="ai-answer" class="notice info hidden" style="margin-top:0.9rem"></div>
+    <!-- TRUST STRIP -->
+    <section class="trust">
+      <div class="shell trust-row">
+        <div class="trust-item"><span aria-hidden="true">✅</span><div><strong>Admin-approved sellers</strong>Only reviewed businesses publish</div></div>
+        <div class="trust-item"><span aria-hidden="true">💳</span><div><strong>Tracked payments</strong>Every order recorded end to end</div></div>
+        <div class="trust-item"><span aria-hidden="true">📍</span><div><strong>Local discovery</strong>Find what is near you</div></div>
+        <div class="trust-item"><span aria-hidden="true">📊</span><div><strong>Business tools included</strong>Inventory, orders and analytics</div></div>
       </div>
-      <div class="card">
-        <h2>One connected ecosystem</h2>
-        <ul class="list">
-          <li><strong>Marketplace</strong> — verified profiles, transparent pricing, secure ordering.</li>
-          <li><strong>Business workspace</strong> — POS, inventory, invoices, staff, tasks and analytics.</li>
-          <li><strong>Orders &amp; deliveries</strong> — automatic notifications and delivery assignment.</li>
-          <li><strong>Automation</strong> — low-stock alerts, order notifications and scheduled reports.</li>
-        </ul>
-        <a class="btn ghost" href="/login">Create your account</a>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Shop by category</h2>
+            <p>Fifteen marketplace categories covering goods, services and business needs.</p>
+          </div>
+          <a class="section-link" href="/shop">All categories <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cat-rail" id="categories"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED BUSINESSES -->
+    <section class="section section-sand">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Featured businesses</h2>
+            <p>Approved providers with products, services and reviews on BrightPath.</p>
+          </div>
+          <a class="section-link" href="/businesses">Business directory <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid-business" id="featured-businesses"></div>
+      </div>
+    </section>
+
+    <!-- POPULAR PRODUCTS -->
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Popular products</h2>
+            <p>Real listings with live stock and prices from approved sellers.</p>
+          </div>
+          <a class="section-link" href="/shop">Shop all products <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid-products" id="popular-products"></div>
+      </div>
+    </section>
+
+    <!-- PROMO BAND -->
+    <section class="section-tight">
+      <div class="shell promo-band">
+        <article class="promo promo-orange">
+          <span class="promo-art" aria-hidden="true">🛍️</span>
+          <span class="badge">Special offers</span>
+          <h3>Save on today's marketplace deals</h3>
+          <p>Discounted products from verified sellers, updated as businesses publish new prices.</p>
+          <a class="btn btn-navy" href="/shop?offers=1">See offers</a>
+        </article>
+        <article class="promo promo-teal">
+          <span class="promo-art" aria-hidden="true">🧰</span>
+          <h3>Sell on BrightPath</h3>
+          <p>List products, take bookings and manage stock from one workspace.</p>
+          <a class="btn btn-navy" href="/register">List your business</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECOMMENDED SERVICES -->
+    <section class="section section-sand">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Recommended services</h2>
+            <p>Book cleaning, repairs, car wash, property, professional support and more.</p>
+          </div>
+          <a class="section-link" href="/services">All services <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid-services" id="recommended-services"></div>
+      </div>
+    </section>
+
+    <!-- OFFERS + NEW ARRIVALS -->
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>New arrivals</h2>
+            <p>The latest products added by approved businesses.</p>
+          </div>
+          <a class="section-link" href="/shop?sort=newest">See what's new <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid-products" id="new-arrivals"></div>
+      </div>
+    </section>
+
+    <!-- TRANSPORT -->
+    <section class="section-tight">
+      <div class="shell">
+        <div class="transport-hero">
+          <div>
+            <span class="hero-eyebrow">🚚 Transport &amp; delivery</span>
+            <h2 style="margin-top:1rem">Move people, parcels and goods</h2>
+            <p>Request a ride, send a parcel across town or book a business delivery. Drivers and delivery partners can apply directly on BrightPath.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/transport">Request transport</a>
+              <a class="btn btn-light" href="/transport#apply">Become a driver</a>
+            </div>
+          </div>
+          <div class="transport-modes" id="transport-modes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED BUSINESSES -->
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Verified businesses</h2>
+            <p>Profiles reviewed and verified by BrightPath administrators.</p>
+          </div>
+          <a class="section-link" href="/businesses?verified=1">All verified <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid-business" id="verified-businesses"></div>
+      </div>
+    </section>
+
+    <!-- NEARBY / DESTINATIONS -->
+    <section class="section section-sand">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Popular destinations</h2>
+            <p>Discover businesses and services by location.</p>
+          </div>
+          <a class="section-link" href="/businesses">Browse locations <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cat-rail" id="destinations"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="shell">
+        <article class="promo promo-navy" style="min-height:180px">
+          <span class="promo-art" aria-hidden="true">🌅</span>
+          <h3>Ready to grow on BrightPath?</h3>
+          <p>Create an account to shop, book and track orders — or apply to list your business and reach new customers.</p>
+          <div class="row" style="margin-top:.8rem">
+            <a class="btn btn-primary" href="/register">Create free account</a>
+            <a class="btn btn-light" href="/login">Sign in</a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">BrightPath · Secure access. Complete control. Trusted management.</footer>
+  <div id="footer"></div>
   <script type="module" src="/js/home.js"></script>
 </body>
 </html>
