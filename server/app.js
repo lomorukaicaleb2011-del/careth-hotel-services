@@ -11,6 +11,9 @@ import marketplaceRoutes from './routes/marketplace.js';
 import businessRoutes from './routes/business.js';
 import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
+import catalogRoutes from './routes/catalog.js';
+import adminMarketRoutes from './routes/admin-market.js';
+import { ensureMarketplace, categories, approvedBusinesses, liveProducts, slugify } from './catalog.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
@@ -18,6 +21,7 @@ const publicDir = path.join(root, 'public');
 const viewDir = path.join(here, 'views');
 
 export function createApp() {
+  ensureMarketplace();
   const app = express();
   app.set('trust proxy', true);
   app.disable('x-powered-by');
@@ -62,13 +66,64 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api', catalogRoutes);
   app.use('/api', marketplaceRoutes);
   app.use('/api', businessRoutes);
+  app.use('/api/admin', adminMarketRoutes);
   app.use('/api/admin', adminRoutes);
   app.use('/api', aiRoutes);
 
   app.use('/api', (req, res) => {
     res.status(404).json({ error: 'Unknown API endpoint.', code: 'not_found' });
+  });
+
+  // ---- SEO ---------------------------------------------------------------
+  const origin = (req) => `${req.protocol}://${req.get('host')}`;
+
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain').send([
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /admin',
+      'Disallow: /admin/',
+      'Disallow: /workspace',
+      'Disallow: /account',
+      'Disallow: /checkout',
+      'Disallow: /cart',
+      'Disallow: /login',
+      'Disallow: /api/',
+      `Sitemap: ${origin(req)}/sitemap.xml`,
+      '',
+    ].join('\n'));
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const base = origin(req);
+    const urls = [
+      { loc: '/', priority: '1.0' },
+      { loc: '/shop', priority: '0.9' },
+      { loc: '/businesses', priority: '0.9' },
+      { loc: '/services', priority: '0.9' },
+      { loc: '/transport', priority: '0.8' },
+      { loc: '/register', priority: '0.5' },
+      ...categories().map((row) => ({ loc: `/shop?category=${row.slug}`, priority: '0.7' })),
+      ...approvedBusinesses().map((row) => ({ loc: `/business?id=${encodeURIComponent(row.slug || row.id)}`, priority: '0.8' })),
+      ...liveProducts().map((row) => ({ loc: `/product?id=${encodeURIComponent(row.id)}`, priority: '0.6' })),
+    ];
+    const body = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...urls.map((url) => `  <url><loc>${base}${url.loc.replace(/&/g, '&amp;')}</loc><changefreq>weekly</changefreq><priority>${url.priority}</priority></url>`),
+      '</urlset>',
+    ].join('\n');
+    res.type('application/xml').send(body);
+  });
+
+  // Private areas stay out of search results even if a crawler ignores robots.txt.
+  app.use((req, res, next) => {
+    const isPrivate = /^\/(admin|workspace|account|checkout|cart|login|register|admin-login)/.test(req.path);
+    if (isPrivate) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
   });
 
   // ---- Pages -------------------------------------------------------------
@@ -89,6 +144,16 @@ export function createApp() {
   app.get('/workspace', (req, res) => {
     if (!req.auth) return res.redirect(302, '/login?next=/workspace');
     sendView(res, 'workspace.html');
+  });
+
+  app.get('/account', (req, res) => {
+    if (!req.auth) return res.redirect(302, '/login?next=/account');
+    sendView(res, 'account.html');
+  });
+
+  app.get('/checkout', (req, res) => {
+    if (!req.auth) return res.redirect(302, '/login?next=/checkout');
+    sendView(res, 'checkout.html');
   });
 
   app.use(express.static(publicDir, { index: ['index.html'], extensions: ['html'] }));
