@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Cart — BrightPath Marketplace</title>
+  <meta name="description" content="Review your BrightPath shopping cart and proceed to secure checkout." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b2545" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-head" id="topbar"></header>
+
+  <main id="main">
+    <div class="shell page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/shop">Shop</a> <span aria-hidden="true">/</span> <span>Cart</span></nav>
+      <h1>Your cart</h1>
+      <p class="lede">Review your items before checkout. Stock and prices are confirmed by the sellers when you order.</p>
+    </div>
+
+    <div class="shell">
+      <div class="cart-layout">
+        <section id="cart-items" aria-live="polite"></section>
+        <aside class="card cart-summary" id="cart-summary">
+          <h2>Order summary</h2>
+          <div class="summary-row"><span>Items</span><strong id="sum-count">0</strong></div>
+          <div class="summary-row"><span>Subtotal</span><strong id="sum-total">—</strong></div>
+          <p class="muted small">Delivery fees are confirmed by each seller depending on your address.</p>
+          <a class="btn btn-primary btn-lg btn-block" id="go-checkout" href="/checkout">Proceed to checkout</a>
+          <a class="btn btn-light btn-block" href="/shop">Continue shopping</a>
+          <button class="link-btn" id="clear-cart" type="button">Clear cart</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/cart.js"></script>
+</body>
+</html>
