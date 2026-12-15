@@ -1,0 +1,16 @@
+{
+  "name": "BrightPath — A Brighter Path to Every Opportunity",
+  "short_name": "BrightPath",
+  "description": "Discover verified businesses, shop products, book services and manage deliveries across the BrightPath marketplace.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2545",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "categories": ["shopping", "business", "services"]
+}
