@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Business Directory — BrightPath</title>
+  <meta name="description" content="Discover verified businesses on BrightPath: browse by category and location, view profiles, products, services and reviews." />
+  <link rel="canonical" href="https://y6lh10daei.dev.onappjet.com/businesses" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta property="og:title" content="Business Directory — BrightPath" />
+  <meta property="og:description" content="Approved businesses with products, services and reviews." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-head" id="topbar"></header>
+
+  <main id="main">
+    <div class="shell page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Businesses</span></nav>
+      <h1>Business directory</h1>
+      <p class="lede">Approved and verified businesses across every marketplace category.</p>
+    </div>
+
+    <div class="shell">
+      <form class="directory-bar" id="dir-form" role="search">
+        <input type="search" name="q" id="d-q" placeholder="Search businesses by name, service or place" autocomplete="off" aria-label="Search businesses" />
+        <select id="d-category" aria-label="Category"><option value="">All categories</option></select>
+        <select id="d-location" aria-label="Location"><option value="">Anywhere</option></select>
+        <select id="d-sort" aria-label="Sort">
+          <option value="featured">Recommended</option>
+          <option value="rating">Highest rated</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <label class="check"><input type="checkbox" id="d-verified" /> Verified only</label>
+        <button class="btn btn-primary btn-sm" type="submit">Search</button>
+      </form>
+
+      <p id="result-count" class="muted">Loading businesses…</p>
+      <div class="grid-business" id="results"></div>
+      <div class="pager" id="pager"></div>
+
+      <section class="section">
+        <article class="promo promo-teal" style="min-height:auto">
+          <h3>Own a business?</h3>
+          <p>Apply to list it on BrightPath. Administrators review every application before a profile is published.</p>
+          <a class="btn btn-navy" href="/register">Apply to list your business</a>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/businesses.js"></script>
+</body>
+</html>
