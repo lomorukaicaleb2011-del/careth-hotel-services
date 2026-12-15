@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — BrightPath Marketplace</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b2545" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-head" id="topbar"></header>
+
+  <main id="main">
+    <div class="shell page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cart">Cart</a> <span aria-hidden="true">/</span> <span>Checkout</span></nav>
+      <h1>Secure checkout</h1>
+      <p class="lede">Orders are placed directly with each approved seller. You will see each seller's confirmation reference after ordering.</p>
+    </div>
+
+    <div class="shell">
+      <div class="cart-layout">
+        <section>
+          <div class="card" id="checkout-groups"></div>
+
+          <form class="card form-card" id="checkout-form">
+            <h2>Delivery &amp; payment</h2>
+            <div class="field">
+              <label for="co-address">Delivery address or pickup preference</label>
+              <textarea id="co-address" name="deliveryAddress" rows="2" maxlength="300" placeholder="Street, landmark, town — or write “Pick up at store”"></textarea>
+            </div>
+            <div class="field">
+              <label for="co-note">Note for the seller (optional)</label>
+              <textarea id="co-note" name="note" rows="2" maxlength="500" placeholder="Colour, size, delivery instructions…"></textarea>
+            </div>
+            <div class="field">
+              <label for="co-payment">Payment method</label>
+              <select id="co-payment" name="paymentMethod">
+                <option value="mobile_money">Mobile money (confirmed with seller)</option>
+                <option value="cash">Cash on delivery</option>
+                <option value="card">Card (confirmed with seller)</option>
+                <option value="bank">Bank transfer</option>
+              </select>
+            </div>
+            <p class="muted small">BrightPath records your payment method and the seller confirms payment receipt before fulfilment. No card details are collected on this site.</p>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="place-order">Place order</button>
+            <div id="checkout-result" class="form-note" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <aside class="card cart-summary">
+          <h2>Summary</h2>
+          <div class="summary-row"><span>Items</span><strong id="co-count">0</strong></div>
+          <div class="summary-row"><span>Subtotal</span><strong id="co-total">—</strong></div>
+          <div class="summary-row"><span>Sellers</span><strong id="co-sellers">0</strong></div>
+          <p class="muted small">Prices are set and confirmed by each seller in the marketplace currency.</p>
+          <a class="btn btn-light btn-block" href="/cart">Back to cart</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/checkout.js"></script>
+</body>
+</html>
