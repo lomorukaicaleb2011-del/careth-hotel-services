@@ -156,6 +156,8 @@ export function createApp() {
     sendView(res, 'checkout.html');
   });
 
+  app.get('/register', (req, res) => res.redirect(302, '/login?mode=register'));
+
   app.use(express.static(publicDir, { index: ['index.html'], extensions: ['html'] }));
 
   app.use((req, res) => {
