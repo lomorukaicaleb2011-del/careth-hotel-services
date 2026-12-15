@@ -619,4 +619,9 @@ export function bootPage(options = {}) {
   initShop();
   mountTopbar(options.topbar || '#topbar');
   mountFooter(options.footer || '#footer');
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => { /* offline shell is optional */ });
+    });
+  }
 }
