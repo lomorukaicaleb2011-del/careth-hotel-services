@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Dashboard — BrightPath</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b2545" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-head" id="topbar"></header>
+
+  <main id="main">
+    <div class="shell page-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>My dashboard</span></nav>
+      <h1 id="acct-hello">My dashboard</h1>
+      <p class="lede">Orders, bookings, deliveries, payments and notifications in one place.</p>
+    </div>
+
+    <div class="shell">
+      <div class="stat-row" id="acct-stats"></div>
+
+      <div class="tabs" role="tablist" id="acct-tabs">
+        <button class="tab active" role="tab" data-tab="orders">Orders</button>
+        <button class="tab" role="tab" data-tab="bookings">Bookings</button>
+        <button class="tab" role="tab" data-tab="transport">Transport</button>
+        <button class="tab" role="tab" data-tab="wishlist">Wishlist</button>
+        <button class="tab" role="tab" data-tab="payments">Payments</button>
+        <button class="tab" role="tab" data-tab="notifications">Notifications</button>
+        <button class="tab" role="tab" data-tab="support">Support</button>
+      </div>
+
+      <section id="acct-panel" class="panel" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/account.js"></script>
+</body>
+</html>
