@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service Marketplace — BrightPath</title>
+  <meta name="description" content="Book trusted services on BrightPath: cleaning, car wash, repairs, property management, professional services, business support and more." />
+  <link rel="canonical" href="https://y6lh10daei.dev.onappjet.com/services" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta property="og:title" content="Service Marketplace — BrightPath" />
+  <meta property="og:description" content="Discover, compare and book services from approved providers." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-head" id="topbar"></header>
+
+  <main id="main">
+    <section class="hero hero-compact">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">🧰 Book a service</span>
+          <h1>Trusted services, booked in minutes.</h1>
+          <p class="hero-lede">Compare providers, see prices and availability, then book with confirmation and status updates in your customer dashboard.</p>
+          <form class="hero-search" id="svc-search" role="search">
+            <div class="hero-search-fields">
+              <div>
+                <label for="s-q">Which service do you need?</label>
+                <input id="s-q" type="search" placeholder="Cleaning, car wash, repairs, delivery…" autocomplete="off" />
+              </div>
+              <div>
+                <label for="s-location">Where?</label>
+                <select id="s-location"><option value="">Anywhere</option></select>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Find services</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell page-head">
+      <h2>Browse by service category</h2>
+      <div class="chip-row" id="svc-categories"></div>
+    </div>
+
+    <div class="shell">
+      <div class="shop-toolbar">
+        <p id="result-count" class="muted">Loading services…</p>
+        <label class="sort"><span>Sort</span>
+          <select id="s-sort">
+            <option value="featured">Recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-services" id="results"></div>
+      <div class="pager" id="pager"></div>
+
+      <section class="section">
+        <article class="promo promo-orange" style="min-height:auto">
+          <h3>Offer a service on BrightPath?</h3>
+          <p>Publish services with pricing and availability, receive bookings and manage them from your business workspace.</p>
+          <a class="btn btn-navy" href="/register">List your business</a>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/services.js"></script>
+</body>
+</html>
