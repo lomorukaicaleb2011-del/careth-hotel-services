@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transport &amp; Delivery — BrightPath</title>
+  <meta name="description" content="Book rides, request deliveries and apply to drive with BrightPath. Track request status and delivery updates from your dashboard." />
+  <link rel="canonical" href="https://y6lh10daei.dev.onappjet.com/transport" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta property="og:title" content="Transport &amp; Delivery — BrightPath" />
+  <meta property="og:description" content="Ride booking, parcel delivery and driver onboarding in one place." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-head" id="topbar"></header>
+
+  <main id="main">
+    <section class="hero hero-compact hero-transport">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">🚚 Transport &amp; delivery network</span>
+          <h1>Move people and parcels, reliable every time.</h1>
+          <p class="hero-lede">Request a ride or delivery, get a transparent estimate upfront and follow every status change from your dashboard.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#request">Request transport</a>
+            <a class="btn btn-ghost btn-lg" href="#drive">Drive with BrightPath</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card art-card-1">🛵</div>
+          <div class="art-card art-card-2">📦</div>
+          <div class="art-card art-card-3">🏙️</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="section-tight">
+        <div class="section-head">
+          <div><h2>Transport categories</h2><p>Pick the kind of booking that fits your trip or parcel.</p></div>
+        </div>
+        <div class="grid-transport" id="transport-categories"></div>
+      </section>
+
+      <section class="section-tight" id="request">
+        <div class="two-col">
+          <form class="card form-card" id="request-form">
+            <h2>Request a ride or delivery</h2>
+            <p class="muted">We match an approved provider and update your request as soon as one accepts.</p>
+            <div class="field">
+              <label for="r-category">Transport type</label>
+              <select id="r-category" name="category" required></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="r-pickup">Pickup location</label>
+                <input id="r-pickup" name="pickup" required maxlength="200" placeholder="e.g. Kampala Road, City Centre" />
+              </div>
+              <div class="field">
+                <label for="r-destination">Destination</label>
+                <input id="r-destination" name="destination" required maxlength="200" placeholder="e.g. Entebbe Airport" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="r-when">When</label>
+                <input id="r-when" name="when" type="datetime-local" />
+              </div>
+              <div class="field">
+                <label for="r-passengers">Passengers / parcels</label>
+                <input id="r-passengers" name="passengers" type="number" min="1" max="60" value="1" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-notes">Notes for the driver</label>
+              <textarea id="r-notes" name="notes" rows="2" maxlength="400" placeholder="Landmark, parcel details, accessibility needs…"></textarea>
+            </div>
+            <p class="muted small">Live map tracking is shown only when a provider shares real location data.</p>
+            <button class="btn btn-primary" type="submit">Submit request</button>
+            <div id="request-result" class="form-note" role="status" aria-live="polite"></div>
+          </form>
+
+          <form class="card form-card" id="driver-form">
+            <h2>Drive or deliver with BrightPath</h2>
+            <p class="muted">Applications are reviewed by administrators after customer safety checks.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="dr-name">Full name</label>
+                <input id="dr-name" name="fullName" required maxlength="120" />
+              </div>
+              <div class="field">
+                <label for="dr-phone">Phone number</label>
+                <input id="dr-phone" name="phone" required maxlength="40" inputmode="tel" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="dr-vehicle">Vehicle</label>
+                <input id="dr-vehicle" name="vehicle" required maxlength="80" placeholder="e.g. Boda, sedan, box van" />
+              </div>
+              <div class="field">
+                <label for="dr-plate">Plate number</label>
+                <input id="dr-plate" name="plate" maxlength="20" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="dr-category">Service type</label>
+                <select id="dr-category" name="category">
+                  <option value="ride">Ride</option>
+                  <option value="delivery">Delivery</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dr-licence">Licence number</label>
+                <input id="dr-licence" name="licence" maxlength="60" />
+              </div>
+            </div>
+            <button class="btn btn-navy" type="submit" id="drive">Apply to drive</button>
+            <div id="driver-result" class="form-note" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="section-head">
+          <div><h2>Approved transport providers</h2><p id="provider-count">Loading providers…</p></div>
+          <a class="section-link" href="/account">My requests <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid-business" id="providers"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="/js/transport.js"></script>
+</body>
+</html>
